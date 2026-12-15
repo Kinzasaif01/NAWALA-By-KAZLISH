@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NAWALA by KAZLISH – Every Bite Brings Hope</title>
+<meta name="claude:search" content="NAWALA by KAZLISH is a food donation platform pitch site. Restaurants and banquet halls post surplus food, NGOs and old age homes request pickup, volunteers deliver. Includes a landing page, how-it-works steps, FAQ, role-based login, three dashboards and a light/dark theme. Similar to a food rescue app.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--g:#0e5a43;--gt:#fff;--g2:#e3f1ea;--o:#f59e0b;--ink:#16241e;--mut:#566660;--bg:#fdf9f0;--card:#fff;--line:#e8e2d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--g:#46d39a;--gt:#062015;--g2:#143328;--o:#fbbf24;--ink:#f1f5f2;--mut:#a3b3ab;--bg:#0b1612;--card:#12211a;--line:#23382d;color-scheme:dark}}
+:root[data-theme=dark]{--g:#46d39a;--gt:#062015;--g2:#143328;--o:#fbbf24;--ink:#f1f5f2;--mut:#a3b3ab;--bg:#0b1612;--card:#12211a;--line:#23382d;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1,h2,.logo{font-family:Georgia,"Times New Roman",serif}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:68px 0}
+.eyebrow{color:var(--o);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+.sub{color:var(--mut);max-width:620px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:16px;height:62px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--g);text-decoration:none;margin-right:auto}
+.logo span{color:var(--o);font-size:.8em}
+nav a.l{color:var(--ink);text-decoration:none;font-size:.92rem}
+nav a.l:hover{color:var(--g)}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.05rem;color:var(--ink)}
+#bm{display:none}
+#mm{display:none;flex-direction:column;gap:2px;padding:8px 20px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+#mm.open{display:flex}#mm a{padding:10px 0;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+@media(max-width:860px){nav a.l{display:none}#bm{display:inline-block}}
+@media(min-width:861px){#mm{display:none!important}}
+.btn{background:var(--g);color:var(--gt);border:0;border-radius:999px;padding:12px 24px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn.o{background:var(--o);color:#1c1c1c}.btn.sm{padding:8px 16px;font-size:.88rem}.btn.d{background:none;color:#d23b3b;border:1.5px solid #d23b3b}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.hero{background:linear-gradient(135deg,#06382a,#0e5a43 55%,#177a58);color:#fff;padding:92px 0 84px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-120px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:380px;height:380px;border-radius:50%;background:rgba(245,158,11,.28)}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.8rem,8vw,4.8rem);margin-bottom:.15em;letter-spacing:.02em}
+.hero p{font-size:1.15rem;opacity:.95;max-width:520px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px;backdrop-filter:blur(4px)}
+.stat b{font-size:1.9rem;display:block;font-family:Georgia,serif}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s}
+.grid>.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.ico{font-size:2rem}
+.q b{color:var(--g)}.panel h3{color:var(--g)}
+.metric{margin-top:14px;background:var(--g2);color:var(--g);border-radius:12px;padding:12px 14px;font-weight:700}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:28px;counter-reset:s}
+.step{position:relative;padding-top:34px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:20px;width:36px;height:36px;border-radius:50%;background:var(--o);color:#1c1c1c;font-weight:800;display:grid;place-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.tab[aria-selected=true]{background:var(--g);color:var(--gt);border-color:var(--g)}
+.tp{display:none}.tp.on{display:block}
+.pick{border-color:var(--o);box-shadow:0 0 0 3px color-mix(in srgb,var(--o) 25%,transparent)}
+.badge{background:var(--o);color:#1c1c1c;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:99px}
+.alt{background:var(--g2)}
+.scroll{overflow-x:auto}
+svg text{font-family:system-ui,sans-serif}
+.n1{fill:var(--g)}.n2{fill:var(--g2);stroke:var(--g)}.n3{fill:color-mix(in srgb,var(--o) 20%,var(--card));stroke:var(--o)}.t1{fill:var(--g)}.t2{fill:var(--ink)}.t3{fill:var(--gt)}.t4{fill:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:700}details p{margin:.6em 0 0;color:var(--mut)}
+.f{display:grid;gap:6px;margin-bottom:14px}
+label{font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--g);border-color:var(--g)}
+.err{color:#d23b3b;font-size:.82rem;min-height:1em}
+.ok{background:var(--g2);color:var(--g);padding:14px;border-radius:12px;font-weight:600;margin-top:12px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:560px){.two{grid-template-columns:1fr}}
+footer{background:#06251b;color:#cfe3d7;padding:40px 0;text-align:center;font-size:.9rem}
+footer a{color:#ffcf75}
+.modal{position:fixed;inset:0;background:rgba(5,15,10,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:22px;padding:28px;width:100%;max-width:470px;max-height:92vh;overflow:auto;position:relative}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:1.6rem;color:var(--mut);cursor:pointer}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.role{border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;font-size:.78rem;font-weight:700;background:var(--card);color:var(--ink)}
+.role span{display:block;font-size:1.5rem}
+.role.on{border-color:var(--g);background:var(--g2);color:var(--g)}
+#dash{display:none;min-height:100vh;background:var(--bg)}
+.dh{background:var(--g);color:var(--gt)}
+.dh .w{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.dh .btn{background:rgba(255,255,255,.22);color:inherit}
+.items{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:16px}
+.st{font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--g2);color:var(--g);height:fit-content}
+.st.requested{background:color-mix(in srgb,var(--o) 25%,var(--card));color:var(--ink)}
+.st.assigned{background:color-mix(in srgb,#3b82f6 22%,var(--card));color:var(--ink)}
+.st.delivered{background:var(--g);color:var(--gt)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}
+.pg i{height:6px;border-radius:9px;background:var(--line)}.pg i.on{background:var(--g)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2a1e;color:#fff;padding:12px 20px;border-radius:12px;z-index:99;display:none}
+.btn.s{background:none;color:var(--g);border:2px solid var(--g)}
+#map{height:420px;border-radius:18px;border:1px solid var(--line);margin-top:10px;z-index:0;background:var(--g2)}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:28px}.mapbar b{margin-right:auto;font-size:1.1rem}
+#minfo{margin-top:8px;color:var(--mut);font-size:.92rem}#minfo a{color:var(--g);font-weight:700}
+.mk{font-size:26px;line-height:1;text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.me i{display:block;width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.28)}
+:root[data-theme=dark] .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
+.leaflet-popup-content{color:#16241e}.leaflet-popup-content a{color:#0e5a43;font-weight:700}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="site">
+<nav><div class="w"><a class="logo" href="#top">NAWALA <span>by KAZLISH</span></a>
+<a class="l" href="#why">Why</a><a class="l" href="#how">How it works</a><a class="l" href="#model">3-I</a><a class="l" href="#types">Innovation</a><a class="l" href="#founder">Founder</a><a class="l" href="#money">Revenue</a><a class="l" href="#faq">FAQ</a>
+<button class="ib" id="tg" aria-label="Toggle light or dark theme">🌙</button>
+<button class="btn sm" onclick="openAuth('login')">Login</button>
+<button class="ib" id="bm" aria-label="Menu" aria-expanded="false">☰</button></div>
+<div id="mm"><a href="#why">Why</a><a href="#how">How it works</a><a href="#model">3-I model</a><a href="#types">Innovation</a><a href="#founder">Founder</a><a href="#money">Revenue</a><a href="#faq">FAQ</a><a href="#waitlist">Waitlist</a></div></nav>
+
+<header class="hero" id="top"><div class="w"><div>
+<span class="eyebrow" style="color:#ffd88a">Every Bite Brings Hope</span>
+<h1>NAWALA</h1>
+<p>We connect surplus food from restaurants and banquet halls with NGOs and old age homes, in hours, not days.</p>
+<p style="margin-top:22px"><button class="btn o" onclick="openAuth('signup')">Join NAWALA</button> <a class="btn" style="background:none;color:#fff;border:2px solid #fff" href="#waitlist">Join the waitlist</a></p></div>
+<div class="stats"><div class="stat"><b>🍛 <span data-c="40">0</span>%</b>of wedding food wasted*</div><div class="stat"><b>🏠 <span data-c="3">0</span> roles</b>Donor, Receiver, Volunteer</div><div class="stat"><b>⏱ <span data-c="2">0</span> hrs</b>post to pickup target</div><div class="stat"><b>🤝 <span data-c="0">0</span> Rs</b>free for NGOs</div></div></div></header>
+
+<section id="why"><div class="w rv"><span class="eyebrow">The questions behind the idea</span><h2>How? Why? What?</h2>
+<div class="grid">
+<div class="card q"><div class="ico">🤔</div><h3>How?</h3><p><b>How</b> can a banquet hall in Lahore with 30 extra trays at midnight reach an old age home that needs dinner, before the food spoils?</p></div>
+<div class="card q"><div class="ico">💔</div><h3>Why?</h3><p><b>Why</b> does good food end up in bins while nearby shelters and NGOs run short? There is no simple, trusted link between them.</p></div>
+<div class="card q"><div class="ico">💡</div><h3>What?</h3><p><b>What</b> if donors posted surplus food in 60 seconds, NGOs requested it, and volunteers delivered it, all on one platform?</p></div></div></div></section>
+
+<section class="alt" id="how"><div class="w rv"><span class="eyebrow">Simple by design</span><h2>How NAWALA works</h2>
+<div class="steps">
+<div class="card step"><h3>🍽️ Post</h3><p>A restaurant or hall posts the food, servings, expiry time and pickup address in under a minute.</p></div>
+<div class="card step"><h3>🏠 Request</h3><p>A verified NGO or old age home sees the live list and requests what it needs.</p></div>
+<div class="card step"><h3>🙋 Deliver</h3><p>A nearby volunteer accepts the pickup and carries the food across.</p></div>
+<div class="card step"><h3>✅ Confirm</h3><p>The receiver marks it received. Every dashboard updates and the donor sees the impact.</p></div></div></div></section>
+
+<section id="model"><div class="w rv"><span class="eyebrow">The 3-I model</span><h2>Idea · Implementation · Impact</h2>
+<div class="grid">
+<div class="card panel"><div class="ico">🌱</div><h3>Idea</h3><p>A web platform where restaurants and banquet halls post surplus food. Verified NGOs and old age homes request pickup, and volunteers carry it over.</p></div>
+<div class="card panel"><div class="ico">⚙️</div><h3>Implementation</h3><p>1) Donor posts food, quantity, expiry. 2) NGO requests it. 3) Volunteer accepts and delivers. 4) Status updates live on every dashboard.</p></div>
+<div class="card panel"><div class="ico">📈</div><h3>Impact</h3><p>Less food waste, more meals for people in need, and work for local volunteers.</p><div class="metric">Target: 10,000 meals rescued in the first year</div></div></div></div></section>
+
+<section class="alt" id="types"><div class="w rv"><span class="eyebrow">Where we fit</span><h2>Four types of innovation</h2>
+<div class="tabs" role="tablist" id="tabs"></div><div id="tpanels"></div></div></section>
+
+<section id="founder"><div class="w rv"><span class="eyebrow">Founder profile</span><h2>KAZLISH GROUP</h2>
+<div class="card" style="display:grid;gap:16px;grid-template-columns:auto 1fr;align-items:center"><div style="font-size:3.5rem">🏢</div>
+<div><span class="badge">ENTREPRENEUR</span><p>KAZLISH GROUP is a technology company that builds digital products for social good. NAWALA is our startup venture.</p>
+<p><b>Why entrepreneur?</b> We spotted a real local problem and are building a new product from scratch. We own the risk and the vision, and we are not improving a company's existing process (intrapreneur) or running an established one (manager).</p></div></div></div></section>
+
+<section class="alt" id="money"><div class="w rv"><span class="eyebrow">Business model</span><h2>How NAWALA earns money</h2><p class="sub">Receivers and volunteers use NAWALA free. Revenue comes from the food businesses that gain from it.</p>
+<div class="scroll"><svg viewBox="0 0 760 330" width="100%" style="min-width:640px;margin-top:20px" role="img" aria-label="Revenue diagram: restaurants pay a monthly plan and sponsors pay sponsorships to NAWALA, which serves NGOs and volunteers for free">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#f59e0b"/></marker></defs>
+<g font-size="15" font-weight="700" text-anchor="middle">
+<rect class="n1" x="290" y="115" width="180" height="90" rx="20"/><text class="t3" x="380" y="153">NAWALA</text><text class="t3" x="380" y="176" font-size="12" font-weight="400">by KAZLISH GROUP</text>
+<rect class="n2" x="10" y="20" width="190" height="70" rx="16"/><text class="t1" x="105" y="50">Restaurants &amp;</text><text class="t1" x="105" y="70">Banquet Halls</text>
+<rect class="n3" x="560" y="20" width="190" height="70" rx="16"/><text class="t2" x="655" y="50">CSR Sponsors</text><text class="t2" x="655" y="70">&amp; Brands</text>
+<rect class="n2" x="10" y="240" width="190" height="70" rx="16"/><text class="t1" x="105" y="270">NGOs &amp; Old Age</text><text class="t1" x="105" y="290">Homes (free)</text>
+<rect class="n2" x="560" y="240" width="190" height="70" rx="16"/><text class="t1" x="655" y="270">Volunteers</text><text class="t1" x="655" y="290">(free)</text></g>
+<g stroke="#f59e0b" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M200 70L292 125"/><path d="M560 70L468 125"/></g>
+<g stroke="var(--g)" stroke-width="2" stroke-dasharray="6 5" fill="none"><path d="M292 195L200 255"/><path d="M468 195L560 255"/></g>
+<g font-size="12" class="t4"><text x="40" y="125">Monthly plan Rs 3,000</text><text x="540" y="125">Sponsorship Rs 25,000+</text><text x="40" y="215">Food flows to NGOs</text><text x="545" y="215">Deliveries via app</text></g></svg></div>
+<div class="grid"><div class="card"><b>💳 Subscription</b><p>Donor businesses pay a small monthly fee for a dashboard, tax receipts and CSR reports.</p></div><div class="card"><b>🏷 Sponsorships</b><p>Brands sponsor meals and get impact reporting.</p></div><div class="card"><b>🚚 Priority delivery</b><p>Optional paid fast-pickup for large events.</p></div></div></div></section>
+
+<section id="faq"><div class="w rv" style="max-width:760px"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2>
+<details><summary>Is the food safe?</summary><p>Donors state the best-before time and only freshly prepared, unserved food is accepted. Pickup is targeted within 2 hours.</p></details>
+<details><summary>Does it cost anything for NGOs and volunteers?</summary><p>No. NGOs, old age homes and volunteers use NAWALA free. Donor businesses fund the platform.</p></details>
+<details><summary>Who can become a volunteer?</summary><p>Anyone with a way to travel locally. Sign up, pick Volunteer and accept pickups near you.</p></details>
+<details><summary>Is this a live service?</summary><p>No, this is a student pitch prototype. Accounts and posts are saved only in your own browser.</p></details></div></section>
+
+<section class="alt" id="waitlist"><div class="w rv" style="max-width:640px"><span class="eyebrow">Be first</span><h2>Join the waitlist</h2>
+<form id="wf" class="card" novalidate>
+<div class="f"><label for="wn">Full name</label><input id="wn" autocomplete="name"><div class="err" id="e1"></div></div>
+<div class="f"><label for="we">Email</label><input id="we" type="email" autocomplete="email"><div class="err" id="e2"></div></div>
+<div class="f"><label for="wp">Phone (03XX-XXXXXXX)</label><input id="wp" type="tel" placeholder="0300-1234567"><div class="err" id="e3"></div></div>
+<div class="f"><label for="wr">I am a</label><select id="wr"><option value="">Select…</option><option>Restaurant / Banquet Hall</option><option>NGO / Old Age Home</option><option>Volunteer</option></select><div class="err" id="e4"></div></div>
+<button class="btn" type="submit">Join waitlist</button><div id="wok"></div></form></div></section>
+
+<footer><div class="w"><b>NAWALA by KAZLISH GROUP</b> · Every Bite Brings Hope<br>Student project for Innovation &amp; Entrepreneurship, Assignment 1. *Illustrative figure for pitch purposes.<br><br><button class="btn sm" onclick="openAuth('login')">Login / Sign up</button> <a href="#top" style="margin-left:14px">↑ Back to top</a></div></footer>
+</div>
+
+<div class="modal" id="auth"><div class="box" role="dialog" aria-modal="true" aria-labelledby="at"><button class="x" onclick="closeAuth()" aria-label="Close">×</button>
+<h2 id="at">Welcome back</h2>
+<div class="tabs" style="margin-top:0"><button class="tab" id="tl" aria-selected="true" onclick="mode('login')">Login</button><button class="tab" id="ts" aria-selected="false" onclick="mode('signup')">Sign up</button></div>
+<label>Choose your role</label>
+<div class="roles" style="margin-top:6px">
+<button class="role on" data-r="volunteer" type="button"><span>🙋</span>Volunteer</button>
+<button class="role" data-r="ngo" type="button"><span>🏠</span>NGO / Old Age Home</button>
+<button class="role" data-r="donor" type="button"><span>🍽️</span>Banquet Hall / Restaurant</button></div>
+<form id="af" novalidate>
+<div class="f" id="fn"><label for="an">Organization / full name</label><input id="an"><div class="err" id="ae1"></div></div>
+<div class="f"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"><div class="err" id="ae2"></div></div>
+<div class="f"><label for="ap">Password (min 6 characters)</label><input id="ap" type="password" autocomplete="current-password"><div class="err" id="ae3"></div></div>
+<div class="err" id="ae4"></div>
+<button class="btn" style="width:100%" id="asub">Login</button></form>
+<p style="text-align:center"><a href="#" id="demo">Try a demo account for this role</a></p></div></div>
+
+<div id="dash"><div class="dh"><div class="w"><b style="font-size:1.2rem;margin-right:auto">NAWALA</b><span id="dwho"></span><button class="ib" id="tg2" aria-label="Toggle theme">🌙</button><button class="btn sm" id="rs">Reset demo data</button><button class="btn sm" onclick="logout()">Logout</button></div></div>
+<div class="w" style="padding-top:28px;padding-bottom:50px"><h2 id="dt"></h2><div class="grid" id="kp" style="margin-top:12px"></div>
+<div class="mapbar"><b>🗺️ Live map</b><button class="btn sm" id="loc">📍 Share my live location</button><button class="btn sm o" id="sv" style="display:none">📌 Save as my address</button><button class="btn sm s" id="fit">Show all</button></div><div id="minfo"></div><div id="map"></div>
+<div id="dbody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RN={volunteer:'Volunteer',ngo:'NGO / Old Age Home',donor:'Banquet Hall / Restaurant'};
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let mem={};const get=(k,d)=>mem[k]??(mem[k]=LS(k,d));const put=(k,v)=>{mem[k]=v;S(k,v)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2400)}
+function setErr(id,m){$('#'+id).textContent=m||'';return !m}
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;$('#tg').textContent=$('#tg2').textContent=t=='dark'?'☀️':'🌙';S('nw_theme',t)}
+const flip=()=>setTheme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+$('#tg').onclick=$('#tg2').onclick=flip;
+setTheme(LS('nw_theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+/* mobile menu */
+$('#bm').onclick=()=>{const o=$('#mm').classList.toggle('open');$('#bm').setAttribute('aria-expanded',o)};
+$$('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.remove('open'));
+/* counters + reveal */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('[data-c]').forEach(e=>{const n=+e.dataset.c;if(calm||!n){e.textContent=n;return}let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1100,1);e.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(e=>calm?e.classList.add('in'):io.observe(e));
+/* tabs */
+const T=[["Incremental","Small improvements to something that already exists.","Food banks already exist; we are not just improving one."],["Radical","A brand-new technology or approach that replaces the old way.","We do not invent a new technology."],["Disruptive","A simpler, cheaper service that reaches people the old system ignored, then grows upward.","NAWALA lets any restaurant, however small, donate in 60 seconds, and any small NGO receive it for free. Before, donation was phone calls and favours, available only to big charities. A simple tool reaches overlooked users first, then scales."],["Architectural","Rearranging existing parts into a new structure.","We reuse existing parts, but our core is a new service for a new user group."]];
+const tb=$('#tabs'),tp=$('#tpanels');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=t[0]+(i==2?' ★':'');b.onclick=()=>sel(i);tb.append(b);
+const d=document.createElement('div');d.className='tp card'+(i==2?' pick':'');d.innerHTML=`<h3>${t[0]}</h3><p class="sub">${t[1]}</p><p>${i==2?'<span class="badge">OUR IDEA LIVES HERE</span><br><br><b>Why: </b>':'<b>Not our category: </b>'}${t[2]}</p>`;tp.append(d)});
+function sel(i){[...tb.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j));[...tp.children].forEach((d,j)=>d.classList.toggle('on',i==j))}
+sel(2);
+/* waitlist */
+$('#wf').onsubmit=e=>{e.preventDefault();
+const n=$('#wn').value.trim(),m=$('#we').value.trim().toLowerCase(),p=$('#wp').value.trim(),r=$('#wr').value;let ok=true;
+ok&=setErr('e1',n.length<3?'Please enter your full name (3+ letters).':'');
+ok&=setErr('e2',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Enter a valid email address.');
+ok&=setErr('e3',/^(03\d{2}-?\d{7}|\+923\d{9})$/.test(p)?'':'Use a valid Pakistani mobile number, e.g. 0300-1234567.');
+ok&=setErr('e4',r?'':'Please choose your role.');
+if(!ok)return;
+const w=get('nw_wait',[]);if(w.some(x=>x.m==m)){setErr('e2','This email is already on the waitlist.');return}
+w.push({n,m,p,r});put('nw_wait',w);e.target.reset();
+$('#wok').innerHTML=`<div class="ok">🎉 Thank you ${esc(n)}! You are #${w.length} on the waitlist.</div>`};
+/* auth */
+let am='login',ar='volunteer';
+function openAuth(m){mode(m);$('#auth').classList.add('on');setTimeout(()=>$('#ae').focus(),50)}
+function closeAuth(){$('#auth').classList.remove('on')}
+$('#auth').onclick=e=>{if(e.target.id=='auth')closeAuth()};
+addEventListener('keydown',e=>{if(e.key=='Escape')closeAuth()});
+function mode(m){am=m;$('#tl').setAttribute('aria-selected',m=='login');$('#ts').setAttribute('aria-selected',m=='signup');
+$('#fn').style.display=m=='signup'?'grid':'none';$('#asub').textContent=m=='login'?'Login':'Create account';$('#at').textContent=m=='login'?'Welcome back':'Join NAWALA';
+['ae1','ae2','ae3','ae4'].forEach(i=>setErr(i,''))}
+$$('.role').forEach(b=>b.onclick=()=>{ar=b.dataset.r;$$('.role').forEach(x=>x.classList.toggle('on',x==b))});
+$('#af').onsubmit=e=>{e.preventDefault();
+const n=$('#an').value.trim(),m=$('#ae').value.trim().toLowerCase(),p=$('#ap').value;let ok=true;
+if(am=='signup')ok&=setErr('ae1',n.length<3?'Enter a name (3+ letters).':'');
+ok&=setErr('ae2',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Enter a valid email.');
+ok&=setErr('ae3',p.length<6?'Password must be at least 6 characters.':'');
+if(!ok)return;
+const U=get('nw_users',[]),h=hash(p);
+if(am=='signup'){if(U.some(u=>u.m==m&&u.r==ar)){setErr('ae4','An account with this email and role already exists.');return}
+const u={n,m,h,r:ar};U.push(u);put('nw_users',U);enter(u)}
+else{const u=U.find(u=>u.m==m&&u.h==h&&u.r==ar);if(!u){setErr('ae4','No account matches this email, password and role.');return}enter(u)}};
+$('#demo').onclick=e=>{e.preventDefault();const names={volunteer:'Ali Raza (Demo)',ngo:'Edhi Care Home (Demo)',donor:'Royal Banquet Lahore (Demo)'};enter({n:names[ar],m:'demo@nawala.pk',r:ar})};
+/* data */
+let me=null,fq='';
+const FLOW=['available','requested','assigned','delivered'];
+function seed(){if(get('nw_posts2',null))return;
+put('nw_posts2',[{id:1,by:'Royal Banquet Lahore (Demo)',food:'Chicken biryani',qty:40,exp:'Today, 11:30 PM',addr:'Gulberg III, Lahore',lat:31.5204,lng:74.3587,st:'available'},
+{id:2,by:'Savour Restaurant',food:'Naan & daal',qty:25,exp:'Today, 10:00 PM',addr:'DHA Phase 5, Lahore',lat:31.4756,lng:74.4062,st:'available'},
+{id:3,by:'Pearl Marquee',food:'Mixed wedding buffet',qty:80,exp:'Today, 12:00 AM',addr:'Johar Town, Lahore',lat:31.4697,lng:74.2728,dlat:31.5497,dlng:74.3436,st:'requested',to:'Edhi Care Home (Demo)'},
+{id:4,by:'Chenab Caterers',food:'Vegetable pulao & raita',qty:30,exp:'Today, 9:30 PM',addr:'Model Town, Lahore',lat:31.4830,lng:74.3260,st:'available'}])}
+function enter(u){me=u;S('nw_sess',u);seed();closeAuth();$('#site').style.display='none';$('#dash').style.display='block';scrollTo(0,0);
+$('#dwho').textContent=`${u.n} · ${RN[u.r]}`;fq='';render()}
+function logout(){me=null;S('nw_sess',null);$('#dash').style.display='none';$('#site').style.display='block';$('#af').reset()}
+$('#rs').onclick=()=>{if(confirm('Reset all demo posts to the starting data?')){put('nw_posts2',null);mem.nw_posts2=undefined;seed();render();toast('Demo data reset')}};
+const P=()=>get('nw_posts2',[]);
+const sum=a=>a.reduce((s,p)=>s+ +p.qty,0);
+function card(p,btn){const i=FLOW.indexOf(p.st);return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.food)}</b><span class="st ${p.st}">${p.st}</span></div><div class="pg" aria-hidden="true">${FLOW.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><p style="margin:6px 0 12px;color:var(--mut)">🍽 ${p.qty} servings<br>🏪 ${esc(p.by)}<br>📍 ${esc(p.addr)}<br>⏰ Best before ${esc(p.exp)}${p.to?'<br>🏠 For: '+esc(p.to):''}${p.vol?'<br>🙋 Volunteer: '+esc(p.vol):''}</p><div class="acts">${btn||''}${p.lat!=null?B_(p.id,'map','🗺 Route','s'):''}</div></div>`}
+const B_=(id,a,t,c)=>`<button class="btn sm ${c||''}" data-id="${id}" data-a="${a}">${t}</button>`;
+function kpi(a){$('#kp').innerHTML=a.map(([n,l])=>`<div class="card"><b style="font-size:1.8rem;color:var(--g)">${n}</b><div class="sub">${l}</div></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!me)return;
+const a=P(),id=+b.dataset.id,p=a.find(x=>x.id==id),k=b.dataset.a;if(!p)return;
+if(k=='map'){rid=id;drawMap();$('#map').scrollIntoView({behavior:'smooth',block:'center'});return}
+if(k=='del'){if(!confirm('Delete this post?'))return;put('nw_posts2',a.filter(x=>x.id!=id));toast('Post deleted')}
+else{if(k=='req'){const d=myAddr()||pos||DEF;Object.assign(p,{st:'requested',to:me.n,dlat:d.lat,dlng:d.lng})}
+if(k=='acc')Object.assign(p,{st:'assigned',vol:me.n});
+if(k=='done')p.st='delivered';
+if(k=='cancel'){p.st='available';delete p.to;delete p.vol;delete p.dlat;delete p.dlng}
+put('nw_posts2',a);toast({req:'Pickup requested',acc:'Delivery accepted',done:'Marked as delivered',cancel:'Request cancelled'}[k])}
+render()});
+function fillAv(){const a=P().filter(p=>p.st=='available'&&(p.food+p.addr+p.by).toLowerCase().includes(fq.toLowerCase()));
+$('#av').innerHTML=a.map(p=>card(p,B_(p.id,'req','Request pickup'))).join('')||'<div class="empty">Nothing available right now.</div>'}
+function renderBody(){const a=P(),r=me.r,B=$('#dbody'),mk=(l,f,e)=>`<h3 style="margin-top:28px">${l}</h3><div class="items">${f.map(e).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
+if(r=='donor'){$('#dt').textContent='🍽️ Donor dashboard';const mine=a.filter(p=>p.by==me.n);
+kpi([[mine.length,'Posts shared'],[sum(mine),'Servings offered'],[sum(mine.filter(p=>p.st=='delivered')),'Servings delivered']]);
+B.innerHTML=`<h3 style="margin-top:28px">Post surplus food</h3><form id="pf" class="card" novalidate><div class="two"><div class="f"><label for="pfd">Food item</label><input id="pfd"><div class="err" id="pe1"></div></div><div class="f"><label for="pq">Servings</label><input id="pq" type="number" min="1"><div class="err" id="pe2"></div></div></div><div class="two"><div class="f"><label for="px">Best before</label><input id="px" type="datetime-local"><div class="err" id="pe3"></div></div><div class="f"><label for="pa">Pickup address</label><input id="pa"><div class="err" id="pe4"></div></div></div><button class="btn">Post donation</button></form>`+mk('Your posts',mine,p=>card(p,p.st=='available'?B_(p.id,'del','Delete','d'):''));
+$('#pf').onsubmit=async e=>{e.preventDefault();const f=$('#pfd').value.trim(),q=+$('#pq').value,x=$('#px').value,ad=$('#pa').value.trim();let ok=true;
+ok&=setErr('pe1',f.length<3?'Describe the food.':'');ok&=setErr('pe2',q>=1?'':'Enter servings of 1 or more.');
+ok&=setErr('pe3',x&&new Date(x)>new Date()?'':'Choose a future time.');ok&=setErr('pe4',ad.length<5?'Enter a pickup address.':'');if(!ok)return;
+let c=null;try{const j=await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pk&q='+encodeURIComponent(ad))).json();if(j[0])c={lat:+j[0].lat,lng:+j[0].lon}}catch(_){}
+c=c||myAddr()||pos;
+const l=P();l.unshift({id:Date.now(),by:me.n,food:f,qty:q,exp:new Date(x).toLocaleString(),addr:ad,lat:c?c.lat:null,lng:c?c.lng:null,st:'available'});put('nw_posts2',l);render();toast(c?'Donation posted with map pin!':'Posted, but the address was not found on the map')}}
+else if(r=='ngo'){$('#dt').textContent='🏠 NGO / Old Age Home dashboard';const mine=a.filter(p=>p.to==me.n);
+kpi([[a.filter(p=>p.st=='available').length,'Available now'],[mine.length,'Your requests'],[sum(mine.filter(p=>p.st=='delivered')),'Meals received']]);
+B.innerHTML=`<h3 style="margin-top:28px">Available food</h3><div class="f" style="max-width:340px;margin-top:10px"><input id="sq" type="search" placeholder="Search food, area or donor…" aria-label="Search available food" value="${esc(fq)}"></div><div class="items" id="av"></div>`+mk('Your requests',mine,p=>card(p,p.st=='requested'?B_(p.id,'cancel','Cancel request','d'):p.st=='assigned'?B_(p.id,'done','Mark received'):'')) ;
+fillAv();$('#sq').oninput=e=>{fq=e.target.value;fillAv()}}
+else{$('#dt').textContent='🙋 Volunteer dashboard';const mine=a.filter(p=>p.vol==me.n);
+kpi([[a.filter(p=>p.st=='requested').length,'Pickups needing a volunteer'],[mine.filter(p=>p.st=='assigned').length,'Your active deliveries'],[sum(mine.filter(p=>p.st=='delivered')),'Meals delivered']]);
+B.innerHTML=mk('Pickups to deliver',a.filter(p=>p.st=='requested'),p=>card(p,B_(p.id,'acc','Accept delivery')))+mk('Your deliveries',mine,p=>card(p,p.st=='assigned'?B_(p.id,'done','Mark delivered'):''))}}
+/* live map */
+const DEF={lat:31.5497,lng:74.3436};
+let map,layer,meM,pos=null,wid=null,rid=null;
+const myKey=()=>me.m+'|'+me.r,myAddr=()=>get('nw_loc',{})[myKey()];
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const ic=e=>L.divIcon({className:'',html:`<div class="mk">${e}</div>`,iconSize:[30,30],iconAnchor:[15,28],popupAnchor:[0,-26]});
+function initMap(){if(map)return;map=L.map('map').setView([DEF.lat,DEF.lng],11);L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,attribution:'© OpenStreetMap contributors · Tiles: Humanitarian OpenStreetMap Team',crossOrigin:true,keepBuffer:2,updateWhenIdle:true}).addTo(map);layer=L.layerGroup().addTo(map)}
+window.pickRoute=id=>{rid=id;map.closePopup();drawMap()};
+$('#fit').onclick=()=>{rid=null;drawMap()};
+$('#loc').onclick=()=>{if(!map){toast('Map is not loaded');return}
+if(!navigator.geolocation){toast('Location is not supported in this browser');return}
+if(wid!=null){toast('Live location is already on');return}
+let first=true;wid=navigator.geolocation.watchPosition(g=>{pos={lat:g.coords.latitude,lng:g.coords.longitude};
+if(meM)meM.setLatLng([pos.lat,pos.lng]);else meM=L.marker([pos.lat,pos.lng],{icon:L.divIcon({className:'me',html:'<i></i>',iconSize:[16,16]}),zIndexOffset:900}).addTo(map).bindTooltip('You are here');
+if(first){first=false;$('#loc').textContent='📍 Live location on';drawMap()}},()=>{wid=null;toast('Location blocked. Allow location access and try again.')},{enableHighAccuracy:true,maximumAge:5000})};
+$('#sv').onclick=()=>{if(!pos){toast('Turn on your live location first');return}const o=get('nw_loc',{});o[myKey()]=pos;put('nw_loc',o);toast('Saved as your address')};
+async function drawMap(){const el=$('#map'),inf=$('#minfo');
+if(typeof L==='undefined'){el.innerHTML='<div class="empty">The map needs an internet connection.</div>';return}
+initMap();map.invalidateSize();layer.clearLayers();
+const a=P(),r=me.r,ps=(r=='donor'?a.filter(p=>p.by==me.n&&p.st!='delivered'):r=='ngo'?a.filter(p=>p.st=='available'||(p.to==me.n&&p.st!='delivered')):a.filter(p=>p.st=='requested'||(p.vol==me.n&&p.st=='assigned'))).filter(p=>p.lat!=null);
+const bs=[];
+ps.forEach(p=>{const d=pos?`<br>${hav(pos.lat,pos.lng,p.lat,p.lng).toFixed(1)} km from you`:'';
+L.marker([p.lat,p.lng],{icon:ic('🍽️')}).addTo(layer).bindPopup(`<b>${esc(p.food)}</b><br>${p.qty} servings · ${esc(p.by)}<br>📍 ${esc(p.addr)}${d}<br><a href="#" onclick="pickRoute(${p.id});return false">Show route</a>`);bs.push([p.lat,p.lng]);
+if(p.dlat!=null){L.marker([p.dlat,p.dlng],{icon:ic('🏠')}).addTo(layer).bindPopup(`<b>Drop-off</b><br>${esc(p.to||'')}`);L.polyline([[p.lat,p.lng],[p.dlat,p.dlng]],{color:'#f59e0b',weight:3,dashArray:'6 8'}).addTo(layer);bs.push([p.dlat,p.dlng])}});
+if(pos)bs.push([pos.lat,pos.lng]);
+const s=ps.find(p=>p.id==rid);
+if(!s){inf.textContent=ps.length?'🍽️ pickup · 🏠 drop-off · blue dot = you. Tap a pin or a card\'s 🗺 Route button for directions.':'No food with a map location yet.';if(bs.length)map.fitBounds(bs,{padding:[40,40],maxZoom:14});return}
+const w=[];if(pos&&r=='volunteer')w.push([pos.lat,pos.lng]);w.push([s.lat,s.lng]);if(s.dlat!=null)w.push([s.dlat,s.dlng]);
+let line=w,km=0,exact=false;for(let i=1;i<w.length;i++)km+=hav(...w[i-1],...w[i]);let min=Math.round(km/25*60);
+if(w.length>1)try{const j=await(await fetch('https://router.project-osrm.org/route/v1/driving/'+w.map(c=>c[1]+','+c[0]).join(';')+'?overview=full&geometries=geojson')).json();const rt=j.routes[0];line=rt.geometry.coordinates.map(c=>[c[1],c[0]]);km=rt.distance/1000;min=Math.round(rt.duration/60);exact=true}catch(_){}
+if(w.length>1){L.polyline(line,{color:'#0e5a43',weight:6,opacity:.85}).addTo(layer);map.fitBounds(line,{padding:[40,40]})}else map.setView(w[0],15);
+const g='https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+(s.dlat!=null?s.dlat+','+s.dlng+'&waypoints='+s.lat+','+s.lng:s.lat+','+s.lng)+(pos&&r=='volunteer'?'&origin='+pos.lat+','+pos.lng:'');
+const lg=(r=='volunteer'&&pos?'You → Pickup':'Pickup')+(s.dlat!=null?' → Drop-off':'');
+inf.innerHTML=`<b>${esc(s.food)}</b> · ${lg}: ${w.length>1?`${km.toFixed(1)} km, about ${min} min${exact?' by road':' (straight line)'}`:'pickup point shown'} · <a href="${g}" target="_blank" rel="noopener">Open in Google Maps</a> · <a href="#" onclick="rid=null;drawMap();return false">Clear route</a>`}
+function render(){renderBody();$('#sv').style.display=me.r=='volunteer'?'none':'inline-block';drawMap()}
+/* keep session after refresh */
+const sess=LS('nw_sess',null);if(sess&&sess.r&&RN[sess.r])enter(sess);
+</script>
+</body>
+</html>
